@@ -331,7 +331,8 @@
 .sect { margin: 0 14px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--cab-300); }
 .places-empty { margin: 4px 14px; font-size: 13px; color: var(--cab-300); }
 .history-scroll { overflow: auto; max-height: 232px; padding: 0 14px 4px; }
-.rods { display: grid; gap: 6px; min-width: 100%; }
+/* --rod-gap is the space between one branch's cards and the next branch's name; .rod-fork's top and height depend on it. */
+.rods { --rod-gap: 18px; display: grid; gap: var(--rod-gap); min-width: 100%; }
 .rod { position: relative; display: grid; grid-template-columns: 1fr; }
 .rod-label {
   position: sticky; left: 0; justify-self: start; z-index: 1;
@@ -347,7 +348,7 @@
 }
 .rod-empty { position: sticky; left: 0; display: inline-block; margin-top: 64px; font-size: 11.5px; color: var(--cab-300); background: var(--cab-850); padding-right: 8px; }
 .rod-fork {
-  position: absolute; top: -34px; height: 109px;
+  position: absolute; top: calc(-30px - var(--rod-gap)); height: calc(105px + var(--rod-gap));
   border-left: 2px solid var(--cab-500);
   border-bottom: 2px solid var(--cab-500);
   border-bottom-left-radius: 10px;
