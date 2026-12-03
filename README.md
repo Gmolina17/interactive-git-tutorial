@@ -16,7 +16,7 @@ Everything is simulated in the page: there are no accounts and no network reques
 - **Undo and rescue:** `restore`, `reset`, `amend`, `stash`, `reflog`, `revert`.
 - **In your editor:** the same loop from VS Code's Source Control view and PyCharm's Commit window.
 
-Plus a cheat sheet of every command.
+A short guide, **How it works**, opens on the first visit: a map of the screen, how a step works, and the system and language settings. It stays one click away in the sidebar. Plus a cheat sheet of every command.
 
 ## Run it locally
 

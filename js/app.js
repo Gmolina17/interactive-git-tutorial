@@ -8,6 +8,7 @@ import { Ide } from './ui/ide.js';
 import { Places } from './ui/places.js';
 import { History } from './ui/history.js';
 import { cheatsheet } from './ui/cheatsheet.js';
+import { renderIntro, introLabel } from './ui/intro.js';
 import { LessonRun, t } from './engine/lesson.js';
 import { LESSONS, CHAPTERS } from './lessons/index.js';
 
@@ -27,6 +28,7 @@ function load() {
   try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; }
 }
 const saved = load();
+const firstVisit = !Object.keys(saved).length;
 const state = {
   lang: saved.lang || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'),
   os: saved.os || detectOS(),
@@ -66,10 +68,11 @@ const tabsEl = h('div.tabs', { role: 'tablist' });
 const panelBody = h('div.panel-body', github.el, editor.el, ide.el);
 const panel = h('section.panel', tabsEl, panelBody);
 const sheetEl = h('section.sheet', { hidden: true });
+const introEl = h('section.intro', { hidden: true, 'aria-labelledby': 'intro-title' });
 const scrim = h('div.scrim', { on: { click: () => app.classList.remove('rail-open') } });
 cardCol.append(lessonEl, history.el);
 work.append(termWrap, panel);
-app.append(rail, cardCol, work, places.el, sheetEl, scrim);
+app.append(rail, cardCol, work, places.el, sheetEl, introEl, scrim);
 
 // ------------------------------------------------------------------ rail
 function renderRail() {
@@ -104,13 +107,17 @@ function renderRail() {
       })),
     ));
   }
+  const closeRail = () => app.classList.remove('rail-open');
   rail.append(drawer, h('div.rail-foot',
-    h('a.rail-link' + (state.view === 'sheet' ? '.on' : ''), { href: '#/cheatsheet', on: { click: () => app.classList.remove('rail-open') } }, icon('sheet', 14), L.cheatsheet)));
+    h('a.rail-link' + (state.view === 'intro' ? '.on' : ''), { href: '#/intro', 'aria-current': state.view === 'intro' ? 'page' : null, on: { click: closeRail } }, icon('book', 14), introLabel(state.lang)),
+    h('a.rail-link' + (state.view === 'sheet' ? '.on' : ''), { href: '#/cheatsheet', 'aria-current': state.view === 'sheet' ? 'page' : null, on: { click: closeRail } }, icon('sheet', 14), L.cheatsheet)));
   const cur = drawer.querySelector('.current');
   if (cur) requestAnimationFrame(() => cur.scrollIntoView({ block: 'nearest' }));
 }
 const callNumber = (l, n) => `${String(n).padStart(3, '0')} ${CHAPTER_CODE[l.chapter] || ''}`;
 const ctx = () => ({ os: state.os, lang: state.lang });
+const seg = (opts, val, set, label) => h('div.seg', { role: 'group', 'aria-label': label },
+  opts.map(([k, txt]) => h('button', { type: 'button', 'aria-pressed': String(k === val), on: { click: () => set(k) } }, txt)));
 
 // ------------------------------------------------------------------ lesson card
 function renderLesson({ animateStep = false, stamp = false } = {}) {
@@ -121,8 +128,6 @@ function renderLesson({ animateStep = false, stamp = false } = {}) {
   const idx = run.index;
   clear(lessonEl);
 
-  const seg = (opts, val, set, label) => h('div.seg', { role: 'group', 'aria-label': label },
-    opts.map(([k, txt]) => h('button', { type: 'button', 'aria-pressed': String(k === val), on: { click: () => set(k) } }, txt)));
 
   const head = h('header.lesson-head',
     h('div.lesson-meta',
@@ -247,6 +252,8 @@ function resetLesson() {
 function setOS(os) {
   state.os = os;
   persist();
+  if (state.view === 'intro') renderIntroView();
+  if (!run) return;
   run.ctx.os = os;
   run.w.os = os;
   terminal.setOS(os);
@@ -256,9 +263,11 @@ function setOS(os) {
 }
 function setLang(lang) {
   state.lang = lang;
-  run.setLang(lang);
   document.documentElement.lang = lang;
   persist();
+  if (state.view === 'intro') { renderIntroView(); renderRail(); }
+  if (!run) return;
+  run.setLang(lang);
   editor.setLang(lang);
   github.setLang(lang);
   renderRail();
@@ -453,11 +462,26 @@ function renderAll() {
 // ------------------------------------------------------------------ cheat sheet view
 function showView() {
   const sheet = state.view === 'sheet';
+  const intro = state.view === 'intro';
   sheetEl.hidden = !sheet;
-  cardCol.hidden = sheet;
-  work.hidden = sheet;
-  places.el.hidden = sheet;
+  introEl.hidden = !intro;
+  cardCol.hidden = sheet || intro;
+  work.hidden = sheet || intro;
+  places.el.hidden = sheet || intro;
   if (sheet) renderSheet();
+  if (intro) renderIntroView(true);
+}
+function renderIntroView(animate = false) {
+  clear(introEl);
+  const started = state.done.size > 0 || Object.values(state.pos).some((n) => n > 0);
+  const cur = LESSONS.find((l) => l.id === state.current);
+  renderIntro(introEl, {
+    lang: state.lang, os: state.os, osLabels: OS_LABEL, seg, animate,
+    resume: started && cur ? { href: `#/lesson/${cur.id}`, title: t(cur.title, ctx()) } : null,
+    firstHref: `#/lesson/${LESSONS[0].id}`,
+    onOS: setOS, onLang: setLang,
+    onMenu: () => app.classList.add('rail-open'), menuLabel: T().menu,
+  });
 }
 function renderSheet() {
   const L = T();
@@ -473,10 +497,11 @@ function renderSheet() {
 function route() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [kind, id] = hash.split('/');
-  if (kind === 'cheatsheet') {
-    state.view = 'sheet';
+  if (kind === 'cheatsheet' || kind === 'intro') {
+    state.view = kind === 'intro' ? 'intro' : 'sheet';
     showView();
     renderRail();
+    (kind === 'intro' ? introEl : sheetEl).scrollTop = 0;
     return;
   }
   const want = kind === 'lesson' && LESSONS.some((l) => l.id === id) ? id : state.current;
@@ -488,5 +513,6 @@ function route() {
 window.addEventListener('hashchange', route);
 document.documentElement.lang = state.lang;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') app.classList.remove('rail-open'); });
+if (!location.hash && firstVisit) window.history.replaceState(null, '', '#/intro');
 route();
 if (!location.hash) window.history.replaceState(null, '', `#/lesson/${state.current}`);
