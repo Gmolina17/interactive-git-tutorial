@@ -164,6 +164,7 @@ function renderLesson({ animateStep = false, stamp = false } = {}) {
         h('span.type-this-label', L.typeThis),
         h('code', h('span', cmd.split(/(?<=\/)/).map((part, i) => i ? [h('wbr'), part] : part))),
         h('button', { type: 'button', title: L.insert, on: { click: () => { selectTab('terminal-only'); terminal.suggest(cmd); } } }, icon('terminal', 14), L.insert)) : null,
+      step.snippet ? snippetBlock(t(step.snippet, ctx()), L) : null,
       run.feedback ? h('div.note.wrong', { role: 'status' }, h('div', { html: md(t(run.feedback, ctx())) })) : null,
       state.showHint ? h('div.note.hint', h('div.note-label', icon('bulb', 14), L.hint), h('div', { html: md(t(step.hint, ctx())) })) : null,
     );
@@ -195,6 +196,19 @@ function renderLesson({ animateStep = false, stamp = false } = {}) {
   if (animateStep || stamp) requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
 }
 
+function snippetBlock(text, L) {
+  const pre = h('pre', h('code', text));
+  const label = h('span', L.copy);
+  const done = () => { label.textContent = L.copied; setTimeout(() => { label.textContent = L.copy; }, 1600); };
+  const selectIt = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  const copy = () => {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, selectIt);
+    else selectIt();
+  };
+  return h('div.snippet',
+    h('div.snippet-bar', h('span.type-this-label', L.pasteThis), h('button', { type: 'button', on: { click: copy } }, icon('copy', 14), label)),
+    pre);
+}
 function waitingText(where) {
   const es = state.lang === 'es';
   const place = { terminal: es ? 'en la terminal' : 'in the terminal', github: es ? 'en GitHub' : 'on GitHub', editor: es ? 'en el editor' : 'in the editor', ide: es ? 'en el editor de código' : 'in the code editor' }[where] || (es ? 'en la terminal' : 'in the terminal');

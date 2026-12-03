@@ -230,6 +230,16 @@
 }
 .type-this button:hover { background: var(--brass-hi); }
 
+.snippet { margin: 4px 0 14px; border: 1px solid var(--cab-600); border-radius: var(--r-ui); overflow: hidden; background: var(--cab-800); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.snippet-bar { display: flex; align-items: stretch; justify-content: space-between; min-height: 32px; background: var(--cab-900); border-bottom: 1px solid var(--cab-600); }
+.snippet-bar button {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; border-left: 1px solid var(--cab-600);
+  padding: 6px 12px; font-size: 12.5px; font-weight: 650;
+  background: var(--brass); color: #20180a; transition: background 0.2s;
+}
+.snippet-bar button:hover { background: var(--brass-hi); }
+.snippet pre { margin: 0; padding: 10px 12px; max-height: 260px; overflow: auto; color: #f4f1e6; font-family: var(--call); font-size: 13.5px; line-height: 1.45; white-space: pre; tab-size: 2; }
+
 .step-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
