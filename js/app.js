@@ -157,7 +157,7 @@ function renderLesson({ animateStep = false, stamp = false } = {}) {
       h('div.prose', { html: md(t(step.body, ctx())) }),
       cmd ? h('div.type-this',
         h('span.type-this-label', L.typeThis),
-        h('code', cmd.split(/(?<=\/)/).map((part, i) => i ? [h('wbr'), part] : part)),
+        h('code', h('span', cmd.split(/(?<=\/)/).map((part, i) => i ? [h('wbr'), part] : part))),
         h('button', { type: 'button', title: L.insert, on: { click: () => { selectTab('terminal-only'); terminal.suggest(cmd); } } }, icon('terminal', 14), L.insert)) : null,
       run.feedback ? h('div.note.wrong', { role: 'status' }, h('div', { html: md(t(run.feedback, ctx())) })) : null,
       state.showHint ? h('div.note.hint', h('div.note-label', icon('bulb', 14), L.hint), h('div', { html: md(t(step.hint, ctx())) })) : null,
