@@ -15,7 +15,7 @@ const S = [
     ],
   },
   {
-    title: { en: 'Looking around', es: 'Para mirar' },
+    title: { en: 'Looking around', es: 'Para revisar' },
     rows: [
       ['git diff', 'Unstaged changes, line by line', 'Cambios sin preparar, línea por línea'],
       ['git diff --staged', 'What the next commit will contain', 'Lo que llevará el próximo commit'],
@@ -51,7 +51,7 @@ const S = [
       ['gh issue develop 42 --checkout', 'Branch linked to issue 42', 'Rama vinculada al issue 42'],
       ['gh pr create --fill', 'Open a PR from this branch', 'Abrir un PR desde esta rama'],
       ['gh pr status', 'My PRs and review requests', 'Mis PR y solicitudes de revisión'],
-      ['gh pr checkout 57', "Get someone's PR locally", 'Traer el PR de alguien a tu equipo'],
+      ['gh pr checkout 57', "Get someone's PR locally", 'Traer el PR de alguien a tu computadora'],
       ['gh pr review 57 --approve', 'Approve', 'Aprobar'],
       ['gh pr merge 57 --squash --delete-branch', 'Merge and clean up', 'Fusionar y limpiar'],
       ['gh pr view --web', "Open this branch's PR in the browser", 'Abrir el PR de esta rama en el navegador'],

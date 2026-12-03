@@ -20,7 +20,7 @@ export default {
   title: { en: 'Reviewing a pull request', es: 'Revisar un pull request' },
   summary: {
     en: 'Luis asked you to review his fix for issue #39: try it locally, request a change, then approve.',
-    es: 'Luis te pidió revisar su arreglo del issue #39: pruébalo en tu equipo, pide un cambio y luego apruébalo.',
+    es: 'Luis te pidió revisar su arreglo del issue #39: pruébalo en tu computadora, pide un cambio y luego apruébalo.',
   },
   minutes: 8,
   setup: ({ os }) => {
@@ -87,7 +87,7 @@ export default {
       title: { en: 'Request a change', es: 'Pide un cambio' },
       body: {
         en: 'A review ends in one of three ways: **approve**, **request changes**, or just **comment**. Ask Luis for a warning in the log.\n\n**Review manners:** comment on the code, never the person. Say what you would change and why. When you are the author, a requested change is a normal part of the process, nothing personal.',
-        es: 'Una revisión termina de una de tres formas: **aprobar**, **pedir cambios** o solo **comentar**. Pídele a Luis un aviso en el log.\n\n**Buenas maneras al revisar:** comenta sobre el código, nunca sobre la persona. Di qué cambiarías y por qué. Cuando eres el autor, que te pidan un cambio es parte normal del proceso, nada personal.',
+        es: 'Una revisión termina de una de tres formas: **aprobar**, **pedir cambios** o solo **comentar**. Pídele a Luis que registre una advertencia en el log cuando se salte un mes.\n\n**Buenas prácticas al revisar:** comenta sobre el código, nunca sobre la persona. Di qué cambiarías y por qué. Cuando eres el autor, que te pidan un cambio es parte normal del proceso, nada personal.',
       },
       command: `gh pr review ${PR} --request-changes --body "${ASK}"`,
       hint: {
@@ -118,7 +118,7 @@ export default {
       check: ({ w, branch, remoteBranch }) => branch() === BR && w.repoAt().branches[BR] === remoteBranch(BR),
       explain: {
         en: '`scripts/export.py` now logs a warning before skipping. `gh pr diff 57` would show the new line too.',
-        es: '`scripts/export.py` ahora registra un aviso antes de saltar el mes. `gh pr diff 57` también mostraría la línea nueva.',
+        es: '`scripts/export.py` ahora registra una advertencia antes de saltar el mes. `gh pr diff 57` también mostraría la línea nueva.',
       },
       solution: ['git pull'],
     },

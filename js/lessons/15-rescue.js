@@ -46,7 +46,7 @@ export default {
       title: { en: 'Commit the fix (watch closely)', es: 'Haz commit del arreglo (mira con atención)' },
       body: {
         en: 'You jumped on issue #39 "Export fails on empty months", fixed `scripts/export.py` and staged it. Commit it.\n\nThen read the first line of the output carefully.',
-        es: 'Te pusiste con el issue #39 "Export fails on empty months", arreglaste `scripts/export.py` y lo preparaste. Haz commit.\n\nLuego lee con cuidado la primera línea de la salida.',
+        es: 'Empezaste a trabajar en el issue #39 "Export fails on empty months", arreglaste `scripts/export.py` y lo preparaste. Haz commit.\n\nLuego lee con cuidado la primera línea de la salida.',
       },
       command: 'git commit -m "Write a row for empty months"',
       hint: { en: 'Type `git commit -m "Write a row for empty months"`.', es: 'Escribe `git commit -m "Write a row for empty months"`.' },

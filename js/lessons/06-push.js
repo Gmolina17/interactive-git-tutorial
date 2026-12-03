@@ -34,7 +34,7 @@ export default {
     },
     {
       id: 'push-fails',
-      title: { en: 'Try a plain git push', es: 'Prueba un git push a secas' },
+      title: { en: 'Try a plain git push', es: 'Prueba solo con git push' },
       body: {
         en: '`git push` uploads your commits to GitHub. Try it on its own first. It will **fail**, on purpose: the error is worth reading once, because you will meet it with every new branch.',
         es: '`git push` sube tus commits a GitHub. Pruébalo solo primero. Va a **fallar**, a propósito: vale la pena leer el error una vez, porque lo verás con cada rama nueva.',
@@ -59,7 +59,7 @@ export default {
       command: `git push -u origin ${BRANCH}`,
       hint: {
         en: `Type \`git push -u origin ${BRANCH}\`. Press Tab to complete the branch name.`,
-        es: `Escribe \`git push -u origin ${BRANCH}\`. Pulsa Tab para completar el nombre de la rama.`,
+        es: `Escribe \`git push -u origin ${BRANCH}\`. Presiona Tab para completar el nombre de la rama.`,
       },
       explain: {
         en: 'What the output says:\n\n- `* [new branch]`: GitHub now has a branch with your name and your commit.\n- `set up to track \'origin/…\'`: the upstream is saved.\n- `remote: Create a pull request…`: GitHub already suggests the next step.\n\nIn the strip below, your commit reached **origin/GitHub**.',

@@ -49,15 +49,15 @@ const COPY = {
     areas: [
       ['rail', 'Lecciones', 'El mapa del curso: 17 lecciones en siete capítulos. Las que terminas llevan un sello. En una pantalla pequeña, ábrelo con el botón **Lecciones**.'],
       ['card', 'Tarjeta de la lección', 'Tu paso actual: qué hacer y por qué. Después de cada paso, aquí aparece la explicación de lo que pasó.'],
-      ['term', 'Terminal', 'Donde escribes los comandos. Haz clic, escribe y pulsa {enter}.'],
+      ['term', 'Terminal', 'Donde escribes los comandos. Haz clic, escribe y presiona {enter}.'],
       ['panel', 'GitHub y editores', 'Un GitHub y un editor de archivos de práctica. Algunas lecciones agregan VS Code o PyCharm. Un punto en una pestaña indica que algo cambió ahí.'],
       ['hist', 'Historial', 'Tus commits, archivados como tarjetas en cada rama.'],
       ['places', 'Dónde está tu trabajo', 'Los cuatro lugares por los que pasa un archivo: tu carpeta, el área de preparación, tu repositorio local y GitHub. Cada caja se ilumina cuando cambia lo que tiene dentro.'],
     ],
     stepTitle: 'Cómo se hace un paso',
     stepLines: [
-      'Escribe el comando tú y pulsa {enter}. Escribirlo es lo que hace que se te quede.',
-      'O haz clic en **Ponlo en la terminal**: escribe el comando por ti, y tú pulsas {enter}.',
+      'Escribe el comando tú y presiona {enter}. Escribirlo es lo que hace que se te quede.',
+      'O haz clic en **Ponlo en la terminal**: escribe el comando por ti, y tú presionas {enter}.',
       'Algunos pasos piden un clic en vez de un comando, en GitHub o en un editor. La línea al pie de la tarjeta dice dónde te está esperando el curso.',
       '¿Escribiste otra cosa? No se rompe nada. La tarjeta te dice qué pasó y cómo volver al camino.',
     ],

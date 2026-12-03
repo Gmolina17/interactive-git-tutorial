@@ -35,7 +35,7 @@ export default {
       title: { en: 'Create the branch from the status bar', es: 'Crea la rama desde la barra de estado' },
       body: ({ os }) => ({
         en: `This is the issue #42 task again (the monthly revenue query), done with VS Code's buttons instead of typed commands. The **Source Control** view (third icon in the left bar, or ${os === 'mac' ? '⌃⇧G' : 'Ctrl+Shift+G'}) is open, and you are on \`main\` in a fresh clone.\n\nClick the branch name **main** in the bottom-left status bar, choose **Create new branch…**, type \`${BRANCH}\` and press Enter.`,
-        es: `Es otra vez la tarea del issue #42 (la consulta de ingresos mensuales), pero con los botones de VS Code en lugar de comandos escritos. La vista **Source Control** (control de código fuente: el tercer ícono de la barra izquierda, o ${os === 'mac' ? '⌃⇧G' : 'Ctrl+Shift+G'}) está abierta y estás en \`main\`, en un clon recién hecho.\n\nHaz clic en el nombre de la rama, **main**, abajo a la izquierda en la barra de estado, elige **Create new branch…**, escribe \`${BRANCH}\` y pulsa Enter.`,
+        es: `Es otra vez la tarea del issue #42 (la consulta de ingresos mensuales), pero con los botones de VS Code en lugar de comandos escritos. La vista **Source Control** (control de código fuente: el tercer ícono de la barra izquierda, o ${os === 'mac' ? '⌃⇧G' : 'Ctrl+Shift+G'}) está abierta y estás en \`main\`, en un clon recién hecho.\n\nHaz clic en el nombre de la rama, **main**, abajo a la izquierda en la barra de estado, elige **Create new branch…**, escribe \`${BRANCH}\` y presiona Enter.`,
       }),
       panel: 'ide',
       hint: {
@@ -61,7 +61,7 @@ export default {
       panel: 'terminal',
       hint: {
         en: `Type \`code ${FILE}\` and press Enter.`,
-        es: `Escribe \`code ${FILE}\` y pulsa Enter.`,
+        es: `Escribe \`code ${FILE}\` y presiona Enter.`,
       },
       check: ({ ev }) => ev.kind === 'cmd' && ev.tool === 'code' && ev.code === 0 && /monthly_revenue\.sql$/.test(ev.argv[1] || ''),
       solution: [`code ${FILE}`],
@@ -71,7 +71,7 @@ export default {
       title: { en: 'Write the query and save', es: 'Escribe la consulta y guarda' },
       body: ({ os }) => ({
         en: `Paste the query (**Insert snippet**) and press **Save** (${mod(os)}S).\n\nBack in Source Control, the file appears under **Changes** with a **U**: untracked, Git sees it but has never stored it. The badge on the Source Control icon counts changed files.`,
-        es: `Pega la consulta (**Insertar fragmento**) y pulsa **Guardar** (${mod(os)}S).\n\nDe vuelta en Source Control, el archivo aparece en **Changes** con una **U**: untracked (sin seguimiento), Git lo ve pero nunca lo ha guardado. El número sobre el ícono de Source Control cuenta los archivos cambiados.`,
+        es: `Pega la consulta (**Insertar fragmento**) y haz clic en **Guardar** (${mod(os)}S).\n\nDe vuelta en Source Control, el archivo aparece en **Changes** con una **U**: untracked (sin seguimiento), Git lo ve pero nunca lo ha guardado. El número sobre el ícono de Source Control cuenta los archivos cambiados.`,
       }),
       panel: 'editor',
       snippet: MONTHLY_REVENUE,

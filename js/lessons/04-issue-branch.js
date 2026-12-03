@@ -29,7 +29,7 @@ export default {
       title: { en: 'See the open issues', es: 'Mira los issues abiertos' },
       body: {
         en: 'Work on a team starts from an **issue**: a numbered task on GitHub (a bug, a request). You are inside `sales-reports`, which you cloned earlier.\n\nList the open issues from the terminal with the GitHub CLI:',
-        es: 'En un equipo, el trabajo empieza con un **issue**: una tarea numerada en GitHub (un error, un pedido). Estás dentro de `sales-reports`, que clonaste antes.\n\nLista los issues abiertos desde la terminal con GitHub CLI:',
+        es: 'En un equipo, el trabajo empieza con un **issue**: una tarea numerada en GitHub (un error, una solicitud). Estás dentro de `sales-reports`, que clonaste antes.\n\nLista los issues abiertos desde la terminal con GitHub CLI:',
       },
       command: 'gh issue list',
       hint: { en: 'Type `gh issue list`.', es: 'Escribe `gh issue list`.' },
@@ -103,7 +103,7 @@ export default {
       },
       explain: {
         en: 'This is **option C** from the guide: create the branch yourself. There are two other ways to start a branch for an issue:\n\n- **Option A**: `gh issue develop 42 --checkout` creates the branch on GitHub, links it to the issue and switches you to it.\n- **Option B**: on the issue page, in the right sidebar under **Development**, click **Create a branch**, then run `git fetch origin` and `git switch` to it.\n\nThe number in the name is a useful convention, but it **links nothing by itself**. With option C the link comes later, when you write `Closes #42` in the pull request description.',
-        es: 'Esta es la **opción C** de la guía: crear la rama tú misma. Hay otras dos formas de empezar una rama para un issue:\n\n- **Opción A**: `gh issue develop 42 --checkout` crea la rama en GitHub, la vincula al issue y te cambia a ella.\n- **Opción B**: en la página del issue, en la barra lateral derecha bajo **Development**, haz clic en **Create a branch**; luego ejecuta `git fetch origin` y `git switch` a esa rama.\n\nEl número en el nombre es una convención útil, pero **no vincula nada por sí solo**. Con la opción C el vínculo llega después, cuando escribes `Closes #42` en la descripción del pull request.',
+        es: 'Esta es la **opción C** de la guía: crear la rama por tu cuenta. Hay otras dos formas de empezar una rama para un issue:\n\n- **Opción A**: `gh issue develop 42 --checkout` crea la rama en GitHub, la vincula al issue y te cambia a ella.\n- **Opción B**: en la página del issue, en la barra lateral derecha bajo **Development**, haz clic en **Create a branch**; luego ejecuta `git fetch origin` y `git switch` a esa rama.\n\nEl número en el nombre es una convención útil, pero **no vincula nada por sí solo**. Con la opción C el vínculo llega después, cuando escribes `Closes #42` en la descripción del pull request.',
       },
       check: ({ branch }) => branch() === BRANCH,
       wrong: ({ ev, branch }) => {
@@ -135,7 +135,7 @@ export default {
       title: { en: 'Confirm with git status', es: 'Confírmalo con git status' },
       body: {
         en: 'Make it a reflex: before you start editing, run `git status` to see where you are.',
-        es: 'Conviértelo en un reflejo: antes de empezar a editar, ejecuta `git status` para ver dónde estás.',
+        es: 'Hazlo un hábito: antes de empezar a editar, ejecuta `git status` para ver dónde estás.',
       },
       command: 'git status',
       hint: { en: 'Type `git status`.', es: 'Escribe `git status`.' },

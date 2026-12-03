@@ -32,7 +32,7 @@ export default {
       command: 'pwd',
       hint: {
         en: 'Type `pwd` and press Enter. It stands for "print working directory".',
-        es: 'Escribe `pwd` y pulsa Enter. Significa "print working directory" (mostrar la carpeta actual).',
+        es: 'Escribe `pwd` y presiona Enter. Significa "print working directory" (mostrar la carpeta actual).',
       },
       check: ({ ev }) => ran(ev, 'pwd'),
       explain: {
@@ -69,7 +69,7 @@ export default {
       title: { en: 'Step into projects', es: 'Entra a projects' },
       body: {
         en: '`cd` means "change directory". Move into the `projects` folder.\n\nTip: type `cd pro` and press **Tab**; the terminal finishes the name for you.',
-        es: '`cd` significa "change directory" (cambiar de carpeta). Entra a la carpeta `projects`.\n\nTruco: escribe `cd pro` y pulsa **Tab**; la terminal completa el nombre por ti.',
+        es: '`cd` significa "change directory" (cambiar de carpeta). Entra a la carpeta `projects`.\n\nTruco: escribe `cd pro` y presiona **Tab**; la terminal completa el nombre por ti.',
       },
       command: 'cd projects',
       hint: {

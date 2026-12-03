@@ -60,7 +60,7 @@ export default {
       title: { en: 'Exclude cancelled orders', es: 'Excluye los pedidos cancelados' },
       body: {
         en: "Add this line right after the `WHERE` line, then **Save**:\n\n`  AND o.status <> 'cancelled'`",
-        es: "Agrega esta línea justo después de la línea `WHERE` y pulsa **Guardar**:\n\n`  AND o.status <> 'cancelled'`",
+        es: "Agrega esta línea justo después de la línea `WHERE` y haz clic en **Guardar**:\n\n`  AND o.status <> 'cancelled'`",
       },
       snippet: FIXED,
       hint: {
@@ -117,7 +117,7 @@ export default {
         es: 'Escribe `git commit -m "Exclude cancelled orders from revenue"`.',
       },
       check: ({ headCommit }) => /'cancelled'/.test(headCommit()?.tree[FILE] || ''),
-      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' && !ev.argv.includes('-m') ? { en: 'Add `-m` and your message in quotes.', es: 'Añade `-m` y tu mensaje entre comillas.' } : null),
+      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' && !ev.argv.includes('-m') ? { en: 'Add `-m` and your message in quotes.', es: 'Agrega `-m` y tu mensaje entre comillas.' } : null),
       solution: ['git commit -m "Exclude cancelled orders from revenue"'],
     },
     {
@@ -132,7 +132,7 @@ export default {
       check: ({ pushedHead }) => pushedHead(),
       explain: {
         en: 'Your new commit is on GitHub. Pull request #57 follows the branch, so it picked up the commit by itself. Luis gets notified and takes another look.',
-        es: 'Tu commit nuevo ya está en GitHub. El pull request #57 sigue a la rama, así que tomó el commit por sí solo. Luis recibe un aviso y vuelve a revisar.',
+        es: 'Tu commit nuevo ya está en GitHub. El pull request #57 sigue a la rama, así que tomó el commit por sí solo. Luis recibe una notificación y vuelve a revisar.',
       },
       after: (w) => { w.server.addReview(REPO, 57, { by: 'luis-mora', state: 'APPROVED', body: 'Looks good.' }); },
       solution: ['git push'],
@@ -159,6 +159,6 @@ export default {
   ],
   outro: {
     en: 'That is the review loop: read the feedback, fix it on the same branch, commit, push, and the PR updates itself. On GitHub you can also reply to each comment or click **Resolve conversation**.\n\n**Review manners:** comment on the code, never the person. Say what you would change and why. As an author, a requested change is a normal part of the process and nothing to take personally.\n\nNext: merge the pull request and clean up.',
-    es: 'Ese es el ciclo de revisión: lees los comentarios, corriges en la misma rama, haces commit y push, y el PR se actualiza solo. En GitHub también puedes responder cada comentario o hacer clic en **Resolve conversation**.\n\n**Buenos modales en un review:** comenta el código, nunca a la persona. Di qué cambiarías y por qué. Como autor, que te pidan un cambio es parte normal del proceso y no es nada personal.\n\nLo siguiente: fusionar (merge) el pull request y limpiar.',
+    es: 'Ese es el ciclo de revisión: lees los comentarios, corriges en la misma rama, haces commit y push, y el PR se actualiza solo. En GitHub también puedes responder cada comentario o hacer clic en **Resolve conversation**.\n\n**Buenas prácticas al revisar código:** comenta el código, nunca a la persona. Di qué cambiarías y por qué. Como autor, que te pidan un cambio es parte normal del proceso y no es nada personal.\n\nLo siguiente: fusionar (merge) el pull request y limpiar.',
   },
 };

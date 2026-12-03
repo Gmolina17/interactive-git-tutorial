@@ -65,7 +65,7 @@ export default {
       panel: 'terminal',
       hint: {
         en: `Type \`code ${FILE}\` and press Enter.`,
-        es: `Escribe \`code ${FILE}\` y pulsa Enter.`,
+        es: `Escribe \`code ${FILE}\` y presiona Enter.`,
       },
       check: ({ ev }) => ev.kind === 'cmd' && ev.tool === 'code' && ev.code === 0 && /monthly_revenue\.sql$/.test(ev.argv[1] || ''),
       solution: [`code ${FILE}`],
@@ -75,7 +75,7 @@ export default {
       title: { en: 'Write the query and save', es: 'Escribe la consulta y guarda' },
       body: ({ os }) => ({
         en: `Paste the query (**Insert snippet**) and press **Save** (${key(os, '⌘S', 'Ctrl+S')}).\n\nThe file was created outside PyCharm, so PyCharm lists it under **Unversioned Files**: Git sees it but is not tracking it. (A file created with **New > File** makes PyCharm ask "Add file to Git?" instead.)`,
-        es: `Pega la consulta (**Insertar fragmento**) y pulsa **Guardar** (${key(os, '⌘S', 'Ctrl+S')}).\n\nEl archivo se creó fuera de PyCharm, así que PyCharm lo muestra en **Unversioned Files** (archivos sin versionar): Git lo ve, pero no lo sigue. (Si lo creas con **New > File**, PyCharm pregunta "Add file to Git?".)`,
+        es: `Pega la consulta (**Insertar fragmento**) y haz clic en **Guardar** (${key(os, '⌘S', 'Ctrl+S')}).\n\nEl archivo se creó fuera de PyCharm, así que PyCharm lo muestra en **Unversioned Files** (archivos sin versionar): Git lo ve, pero no lo sigue. (Si lo creas con **New > File**, PyCharm pregunta "Add file to Git?".)`,
       }),
       panel: 'editor',
       snippet: MONTHLY_REVENUE,
@@ -98,7 +98,7 @@ export default {
       panel: 'terminal',
       hint: {
         en: 'Type `code README.md` and press Enter.',
-        es: 'Escribe `code README.md` y pulsa Enter.',
+        es: 'Escribe `code README.md` y presiona Enter.',
       },
       check: ({ ev }) => ev.kind === 'cmd' && ev.tool === 'code' && ev.code === 0 && /README\.md$/i.test(ev.argv[1] || ''),
       solution: ['code README.md'],

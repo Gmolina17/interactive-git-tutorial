@@ -9,7 +9,7 @@ const FILE = 'queries/monthly_revenue.sql';
 export default {
   id: 'first-commit',
   chapter: 'loop',
-  title: { en: 'Edit, check, stage, commit', es: 'Editar, revisar, preparar, confirmar' },
+  title: { en: 'Edit, check, stage, commit', es: 'Editar, revisar, preparar y hacer commit' },
   summary: {
     en: 'Write the monthly revenue query, watch Git notice it, and save it as your first commit.',
     es: 'Escribe la consulta de ingresos mensuales, mira cómo Git la detecta y guárdala en tu primer commit.',
@@ -28,7 +28,7 @@ export default {
       command: `code ${FILE}`,
       hint: {
         en: 'Type `code queries/monthly_revenue.sql` and press Enter. `code` is how VS Code opens a file from the terminal.',
-        es: 'Escribe `code queries/monthly_revenue.sql` y pulsa Enter. `code` es como VS Code abre un archivo desde la terminal.',
+        es: 'Escribe `code queries/monthly_revenue.sql` y presiona Enter. `code` es como VS Code abre un archivo desde la terminal.',
       },
       check: ({ ev }) => ev.kind === 'cmd' && ev.tool === 'code' && ev.code === 0 && /monthly_revenue\.sql$/.test(ev.argv[1] || ''),
       solution: [`code ${FILE}`],
@@ -38,7 +38,7 @@ export default {
       title: { en: 'Write the query and save', es: 'Escribe la consulta y guarda' },
       body: {
         en: 'The editor opened. Paste or type the query below, then press **Save** (or Ctrl+S / Cmd+S).\n\nSaving only changes the file in your **working folder**. Git has not recorded anything yet.',
-        es: 'Se abrió el editor. Pega o escribe la consulta de abajo y pulsa **Guardar** (o Ctrl+S / Cmd+S).\n\nGuardar solo cambia el archivo en tu **carpeta de trabajo**. Git todavía no ha registrado nada.',
+        es: 'Se abrió el editor. Pega o escribe la consulta de abajo y haz clic en **Guardar** (o Ctrl+S / Cmd+S).\n\nGuardar solo cambia el archivo en tu **carpeta de trabajo**. Git todavía no ha registrado nada.',
       },
       snippet: MONTHLY_REVENUE,
       hint: {
@@ -78,7 +78,7 @@ export default {
         es: '`git add` seguido de la ruta del archivo. `git add .` también funciona: prepara todo lo que cambió en esta carpeta.',
       },
       check: ({ isStaged }) => isStaged(FILE),
-      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' ? { en: 'Not yet: nothing is staged, so there is nothing to commit. Run `git add` first.', es: 'Todavía no: no hay nada preparado, así que no hay nada que confirmar. Ejecuta `git add` primero.' } : null),
+      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' ? { en: 'Not yet: nothing is staged, so there is nothing to commit. Run `git add` first.', es: 'Todavía no: no hay nada preparado, así que no hay nada que incluir en el commit. Ejecuta `git add` primero.' } : null),
       solution: [`git add ${FILE}`],
     },
     {
@@ -86,7 +86,7 @@ export default {
       title: { en: 'Check again', es: 'Revisa otra vez' },
       body: {
         en: 'Run `git status` once more. The file is now under **Changes to be committed**, in green.',
-        es: 'Ejecuta `git status` otra vez. Ahora el archivo está en **Changes to be committed** (cambios por confirmar), en verde.',
+        es: 'Ejecuta `git status` otra vez. Ahora el archivo está en **Changes to be committed** (cambios listos para el commit), en verde.',
       },
       command: 'git status',
       hint: { en: 'Type `git status`.', es: 'Escribe `git status`.' },
@@ -106,7 +106,7 @@ export default {
         es: 'Pon el mensaje entre comillas dobles después de `-m`: `git commit -m "Add monthly revenue query"`.',
       },
       check: ({ ev, headCommit }) => ran(ev, 'git commit') && headCommit()?.tree[FILE] !== undefined,
-      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' && !ev.argv.includes('-m') ? { en: 'Add `-m` and your message in quotes.', es: 'Añade `-m` y tu mensaje entre comillas.' } : null),
+      wrong: ({ ev }) => (ev.kind === 'cmd' && ev.tool === 'git' && ev.sub === 'commit' && !ev.argv.includes('-m') ? { en: 'Add `-m` and your message in quotes.', es: 'Agrega `-m` y tu mensaje entre comillas.' } : null),
       solution: ['git commit -m "Add monthly revenue query"'],
     },
     {

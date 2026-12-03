@@ -13,7 +13,7 @@ const noGlobal = ({ ev }) => {
   if (ev.kind === 'cmd' && ev.error === 'quote') return { en: 'A quote is missing. Put the value between two double quotes.', es: 'Falta una comilla. Pon el valor entre dos comillas dobles.' };
   if (ev.kind !== 'cmd' || ev.tool !== 'git' || ev.sub !== 'config') return null;
   if (ev.code !== 0 && !ev.argv.includes('--global')) {
-    return { en: 'Add `--global` right after `git config`. Without it Git looks for a repository, and you are not in one.', es: 'Añade `--global` justo después de `git config`. Sin eso Git busca un repositorio, y no estás en uno.' };
+    return { en: 'Add `--global` right after `git config`. Without it Git looks for a repository, and you are not in one.', es: 'Agrega `--global` justo después de `git config`. Sin eso Git busca un repositorio, y no estás en uno.' };
   }
   return null;
 };
@@ -31,7 +31,7 @@ export default {
   steps: [
     {
       id: 'version',
-      title: { en: 'Check that Git is installed', es: 'Comprueba que Git está instalado' },
+      title: { en: 'Check that Git is installed', es: 'Verifica que Git está instalado' },
       body: {
         en: {
           mac: 'This is a fresh computer. On a real Mac you install Git with `brew install git`, or by running `git --version` and accepting the prompt to install Apple\'s command line tools.\n\nHere Git is already installed. Confirm it:',
@@ -39,9 +39,9 @@ export default {
           linux: 'This is a fresh computer. On real Debian or Ubuntu you install Git with `sudo apt install git` (on Fedora, `sudo dnf install git`).\n\nHere Git is already installed. Confirm it:',
         },
         es: {
-          mac: 'Esta es una computadora nueva. En una Mac real instalas Git con `brew install git`, o ejecutando `git --version` y aceptando la instalación de las herramientas de línea de comandos de Apple.\n\nAquí Git ya está instalado. Compruébalo:',
-          win: 'Esta es una computadora nueva. En un Windows real instalas Git con `winget install --id Git.Git -e` (o con el instalador de git-scm.com). También trae Git Credential Manager, que se encarga de iniciar sesión.\n\nAquí Git ya está instalado. Compruébalo:',
-          linux: 'Esta es una computadora nueva. En Debian o Ubuntu reales instalas Git con `sudo apt install git` (en Fedora, `sudo dnf install git`).\n\nAquí Git ya está instalado. Compruébalo:',
+          mac: 'Esta es una computadora nueva. En una Mac real instalas Git con `brew install git`, o ejecutando `git --version` y aceptando la instalación de las herramientas de línea de comandos de Apple.\n\nAquí Git ya está instalado. Verifícalo:',
+          win: 'Esta es una computadora nueva. En un Windows real instalas Git con `winget install --id Git.Git -e` (o con el instalador de git-scm.com). También trae Git Credential Manager, que se encarga de iniciar sesión.\n\nAquí Git ya está instalado. Verifícalo:',
+          linux: 'Esta es una computadora nueva. En Debian o Ubuntu reales instalas Git con `sudo apt install git` (en Fedora, `sudo dnf install git`).\n\nAquí Git ya está instalado. Verifícalo:',
         },
       },
       command: 'git --version',

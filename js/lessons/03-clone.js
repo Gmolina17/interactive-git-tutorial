@@ -128,7 +128,7 @@ export default {
       },
       check: ({ ev }) => ran(ev, 'git remote -v') || ran(ev, 'git remote --verbose'),
       wrong: ({ ev }) => (ran(ev, 'git remote')
-        ? { en: 'That printed only the name. Add `-v` to see the address: `git remote -v`.', es: 'Eso solo mostró el nombre. Añade `-v` para ver la dirección: `git remote -v`.' }
+        ? { en: 'That printed only the name. Add `-v` to see the address: `git remote -v`.', es: 'Eso solo mostró el nombre. Agrega `-v` para ver la dirección: `git remote -v`.' }
         : null),
       explain: {
         en: '`origin` is the nickname for the GitHub copy. **fetch** is where you download from, **push** is where you upload to; here both are the same address. Commands like `git push origin` use this name.',

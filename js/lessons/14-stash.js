@@ -49,7 +49,7 @@ export default {
       title: { en: 'Try to switch to main', es: 'Intenta cambiar a main' },
       body: {
         en: 'Try to jump to `main` anyway. This is expected to fail: read the message.',
-        es: 'Intenta saltar a `main` de todos modos. Se espera que falle: lee el mensaje.',
+        es: 'Intenta cambiarte a `main` de todos modos. Se espera que falle: lee el mensaje.',
       },
       command: 'git switch main',
       hint: { en: 'Type `git switch main`.', es: 'Escribe `git switch main`.' },
@@ -132,7 +132,7 @@ export default {
     },
     {
       id: 'status2',
-      title: { en: 'Check your work is back', es: 'Comprueba que tu trabajo volvió' },
+      title: { en: 'Check your work is back', es: 'Verifica que tu trabajo volvió' },
       body: {
         en: 'One more look to be sure.',
         es: 'Un vistazo más para asegurarte.',

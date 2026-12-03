@@ -83,7 +83,7 @@ export default {
       title: { en: 'Fix the export script', es: 'Arregla el script de exportación' },
       body: {
         en: 'Open the script in the practice editor. Right after the line that runs the query, add an `if not rows:` check that returns early, so the function stops before writing an empty file.\n\nThen press **Save**. **Insert snippet** pastes the whole fixed file.',
-        es: 'Abre el script en el editor de práctica. Justo después de la línea que ejecuta la consulta, agrega una comprobación `if not rows:` que termine antes, para que la función no escriba un archivo vacío.\n\nLuego pulsa **Guardar**. **Insertar fragmento** pega el archivo completo ya corregido.',
+        es: 'Abre el script en el editor de práctica. Justo después de la línea que ejecuta la consulta, agrega una validación `if not rows:` que termine antes, para que la función no escriba un archivo vacío.\n\nLuego haz clic en **Guardar**. **Insertar fragmento** pega el archivo completo ya corregido.',
       },
       command: `code ${FILE}`,
       snippet: FIXED,
@@ -92,7 +92,7 @@ export default {
         es: 'Escribe `code scripts/export.py`, usa "Insertar fragmento" y luego Guardar.',
       },
       check: ({ ev, file }) => ev.kind === 'action' && ev.name === 'editor.save' && /if not rows:/.test(file(FILE) || ''),
-      wrong: ({ ev, file }) => (ev.kind === 'action' && ev.name === 'editor.save' && !/if not rows:/.test(file(FILE) || '') ? { en: 'Saved, but the `if not rows:` check is not there yet. Use "Insert snippet".', es: 'Guardado, pero todavía falta la comprobación `if not rows:`. Usa "Insertar fragmento".' } : null),
+      wrong: ({ ev, file }) => (ev.kind === 'action' && ev.name === 'editor.save' && !/if not rows:/.test(file(FILE) || '') ? { en: 'Saved, but the `if not rows:` check is not there yet. Use "Insert snippet".', es: 'Guardado, pero todavía falta la validación `if not rows:`. Usa "Insertar fragmento".' } : null),
       solution: [`code ${FILE}`, { edit: { path: FILE, content: FIXED } }],
     },
     {
@@ -160,7 +160,7 @@ export default {
     },
     {
       id: 'merge',
-      title: { en: 'Merge and tidy up', es: 'Haz merge y ordena' },
+      title: { en: 'Merge and tidy up', es: 'Haz merge y limpia' },
       body: {
         en: 'The review is in. One command squashes the PR into a single commit on `main`, deletes the branch on GitHub and on your computer, switches you to `main`, and pulls the result.',
         es: 'Ya llegó la revisión. Un solo comando junta (squash) el PR en un único commit sobre `main`, borra la rama en GitHub y en tu computadora, te cambia a `main` y descarga el resultado.',
