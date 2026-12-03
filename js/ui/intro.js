@@ -14,7 +14,7 @@ const COPY = {
       ['term', 'Terminal', 'Where you type commands. Click it, type, and press {enter}.'],
       ['panel', 'GitHub and editors', 'A practice GitHub and a file editor. Some lessons add VS Code or PyCharm. A dot on a tab means something changed there.'],
       ['hist', 'History', 'Your commits, filed as cards on each branch.'],
-      ['places', 'Where your work is', 'The four places a file passes through: your folder, the staging area, your local repository and GitHub. A box lights up when what is inside it changes.'],
+      ['places', 'Where your work is', 'The four places a file passes through: your folder, the staging area, your local repository and GitHub. When a box changes it lights up and stays outlined, and the note under its title says what just moved, until the next change.'],
     ],
     stepTitle: 'Doing a step',
     stepLines: [
@@ -52,7 +52,7 @@ const COPY = {
       ['term', 'Terminal', 'Donde escribes los comandos. Haz clic, escribe y presiona {enter}.'],
       ['panel', 'GitHub y editores', 'Un GitHub y un editor de archivos de práctica. Algunas lecciones agregan VS Code o PyCharm. Un punto en una pestaña indica que algo cambió ahí.'],
       ['hist', 'Historial', 'Tus commits, archivados como tarjetas en cada rama.'],
-      ['places', 'Dónde está tu trabajo', 'Los cuatro lugares por los que pasa un archivo: tu carpeta, el área de preparación, tu repositorio local y GitHub. Cada caja se ilumina cuando cambia lo que tiene dentro.'],
+      ['places', 'Dónde está tu trabajo', 'Los cuatro lugares por los que pasa un archivo: tu carpeta, el área de preparación, tu repositorio local y GitHub. Cuando una caja cambia, se ilumina y queda resaltada, y la nota bajo su título dice qué se movió, hasta el siguiente cambio.'],
     ],
     stepTitle: 'Cómo se hace un paso',
     stepLines: [

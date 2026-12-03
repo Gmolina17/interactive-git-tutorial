@@ -337,8 +337,8 @@
 .rod-label {
   position: sticky; left: 0; justify-self: start; z-index: 1;
   padding-right: 6px; background: var(--cab-850);
-  font-family: var(--call); font-size: 11.5px; color: var(--cab-300);
-  margin-bottom: 2px; white-space: nowrap;
+  font-family: var(--call); font-size: 11.5px; line-height: 16px; color: var(--cab-300);
+  margin-bottom: 4px; white-space: nowrap;
 }
 .rod-label em { font-style: normal; color: var(--brass-hi); font-weight: 700; }
 .rod.head .rod-label { color: #fff; }
@@ -388,7 +388,11 @@
   grid-area: places;
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px;
 }
-.places .sect { margin: 0; max-width: 12ch; line-height: 1.3; }
+.places-head { max-width: 17ch; display: grid; gap: 4px; }
+.places .sect { margin: 0; line-height: 1.3; }
+.places-note { margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--cab-300); }
+.places-note.on { color: var(--brass-hi); }
+.places-note strong { display: block; font-weight: 700; color: var(--cab-100); }
 .drawers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .drawer-label {
   position: relative;
@@ -435,21 +439,30 @@
 }
 .chip.more { background: var(--cab-500); color: #fff; }
 .empty { color: var(--cab-300); font-size: 12px; }
+.drawer-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.drawer-cap { min-width: 0; font-size: 11px; line-height: 1.3; color: var(--cab-300); }
 .drawer-cmd {
-  display: block;
-  margin-top: 6px;
-  text-align: right;
+  flex: none;
   font-family: var(--call); font-size: 11px; font-weight: 700;
   color: var(--cab-300);
   white-space: nowrap;
 }
 .drawer-cmd::after { content: ''; display: inline-block; width: 14px; height: 1px; margin-left: 6px; vertical-align: middle; background: currentColor; }
-.drawer-label.lit .drawer-frame { animation: lit 1.4s var(--ease-out); }
+/* .lit stays until the next change elsewhere; .flash plays only on the render where the change happened. */
+.drawer-label.lit { box-shadow: 0 0 0 2px var(--brass-hi), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4); }
+.drawer-label.lit .drawer-frame { background: #fff3d4; }
 .drawer-label.lit .drawer-count { color: var(--stamp); }
+.drawer-flag { position: absolute; top: -8px; right: 10px; padding: 0 6px; border-radius: 2px; font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--stamp); }
+.drawer-label.flash { animation: lit-ring 1.6s var(--ease-out); }
+.drawer-label.flash .drawer-frame { animation: lit 1.6s var(--ease-out); }
 @keyframes lit {
-  0% { transform: none; }
-  20% { transform: translateY(-2px); background: #fff3d4; box-shadow: inset 0 0 0 1px var(--brass-lo), 0 0 0 1px var(--brass-lo), 0 6px 12px -4px rgb(0 0 0 / 0.5); }
+  0% { transform: none; background: var(--card); }
+  15% { transform: translateY(-3px); background: #ffe7ad; box-shadow: inset 0 0 0 1px var(--brass-lo), 0 0 0 1px var(--brass-lo), 0 8px 14px -4px rgb(0 0 0 / 0.55); }
   100% { transform: none; }
+}
+@keyframes lit-ring {
+  0%, 30%, 60% { box-shadow: 0 0 0 2px var(--brass-hi), 0 0 0 0 rgb(220 181 106 / 0.6); }
+  15%, 45% { box-shadow: 0 0 0 2px var(--brass-hi), 0 0 0 8px rgb(220 181 106 / 0); }
 }
 .flyer {
   position: fixed; z-index: 40; pointer-events: none;
@@ -651,6 +664,7 @@
   .lesson-body { max-height: 38vh; overflow-y: auto; padding: 4px 16px 16px; }
   .work, .work.focus-panel, .work.focus-term { grid-template-rows: 300px 560px; }
   .places { grid-template-columns: 1fr; gap: 8px; }
+  .places-head { max-width: none; }
   .drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .drawer-title { white-space: normal; }
   .type-this button { flex-grow: 1; }

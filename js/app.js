@@ -398,6 +398,7 @@ function startLesson(id, { fresh = false } = {}) {
   if (run) run.unsubWorld?.();
   run = new LessonRun(lesson, { os: state.os, lang: state.lang });
   history.reset();
+  places.reset();
   lastPlaces = null;
   lastServerSig = '';
   dots.clear();
@@ -441,7 +442,7 @@ function greet() {
   else if (os === 'win') { terminal.print('PowerShell 7.5.4'); terminal.print(''); }
 }
 function onRunEvent(e) {
-  if (e.type === 'reset') { history.reset(); lastPlaces = null; attachWorld(); renderAll(); return; }
+  if (e.type === 'reset') { history.reset(); places.reset(); lastPlaces = null; attachWorld(); renderAll(); return; }
   if (restoring) return;
   if (e.type === 'step') {
     const done = run.lesson.steps[e.completed];

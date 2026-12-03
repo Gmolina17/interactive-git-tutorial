@@ -54,8 +54,8 @@ export default {
         return null;
       },
       explain: {
-        en: 'Git created a folder named `sales-reports` and filled it.\n\nWith the GitHub CLI the same thing is `gh repo clone acme/sales-reports`.',
-        es: 'Git creó una carpeta llamada `sales-reports` y la llenó.\n\nCon GitHub CLI lo mismo se hace con `gh repo clone acme/sales-reports`.',
+        en: 'Git created a folder named `sales-reports` and filled it.\n\nWith the GitHub CLI the same thing is `gh repo clone acme/sales-reports`.\n\nLook at the **Where your work is** strip at the bottom: it now shows your project in four boxes, left to right: your folder, staging, your local repository and GitHub. Each time work moves, the box that changed lights up and stays marked, and the note under the strip\'s title says what moved.',
+        es: 'Git creó una carpeta llamada `sales-reports` y la llenó.\n\nCon GitHub CLI lo mismo se hace con `gh repo clone acme/sales-reports`.\n\nMira la franja **Dónde está tu trabajo**, abajo: ya muestra tu proyecto en cuatro cajas, de izquierda a derecha: tu carpeta, staging, tu repositorio local y GitHub. Cada vez que algo se mueva, la caja que cambió se ilumina y queda marcada, y la nota bajo el título de la franja dice qué se movió.',
       },
       solution: [`git clone ${URL}`],
     },
