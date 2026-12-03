@@ -1,0 +1,82 @@
+/* Terminal windows, themed after each OS's own terminal. */
+
+.term {
+  display: flex; flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  transition: box-shadow 0.3s;
+}
+.term-chrome { flex: none; display: flex; align-items: center; position: relative; user-select: none; }
+.term-title { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 80px; }
+.term-screen {
+  flex: 1; min-height: 0; overflow-y: auto;
+  padding: 8px 10px 12px;
+  cursor: text;
+  font-variant-ligatures: none;
+}
+.term-row, .term-line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.35em; }
+.term-line { display: flex; align-items: baseline; }
+.term-prompt { white-space: pre; flex: none; }
+.term-field { position: relative; flex: 1; min-width: 0; }
+.term-input {
+  width: 100%;
+  border: 0; outline: 0; padding: 0; margin: 0;
+  background: transparent;
+  font: inherit; color: inherit;
+  caret-color: currentColor;
+}
+.term-input:focus-visible { outline: 0; }
+.term-line.running { visibility: hidden; }
+.term-row.in { animation: line-in 0.18s ease-out both; }
+@keyframes line-in { from { opacity: 0; } }
+.term.nudge { animation: term-nudge 0.7s var(--ease-out); }
+@keyframes term-nudge { 30% { box-shadow: var(--shadow-lift), 0 0 0 3px var(--brass-hi); } }
+
+/* ---------- macOS Terminal, "Basic" profile ---------- */
+.term[data-os='mac'] { background: #fff; color: #000; font: 12.5px/1.4 'SF Mono', Menlo, Monaco, ui-monospace, monospace; border: 1px solid rgb(0 0 0 / 0.22); }
+.term[data-os='mac'] .term-chrome { height: 28px; background: linear-gradient(#ebebeb, #d9d9d9); border-bottom: 1px solid #b9b9b9; font: 13px/1 -apple-system, system-ui, sans-serif; color: #4d4d4d; }
+.mac-lights { display: flex; gap: 8px; padding-left: 10px; z-index: 1; }
+.mac-lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2); }
+.l-close { background: #ff5f57; } .l-min { background: #febc2e; } .l-max { background: #28c840; }
+.term[data-os='mac'] ::selection { background: #b3d7ff; }
+.term[data-os='mac'] .c-red { color: #c23621; } .term[data-os='mac'] .c-green { color: #25bc24; }
+.term[data-os='mac'] .c-yellow { color: #adad27; } .term[data-os='mac'] .c-blue { color: #492ee1; }
+.term[data-os='mac'] .c-magenta { color: #d338d3; } .term[data-os='mac'] .c-cyan { color: #33bbc8; }
+.term[data-os='mac'] .term-input { caret-color: #7f7f7f; }
+.term[data-os='mac'] .term-screen { scrollbar-color: #c1c1c1 transparent; }
+
+/* ---------- Windows Terminal, PowerShell, Campbell scheme ---------- */
+.term[data-os='win'] { background: #0c0c0c; color: #cccccc; font: 13px/1.35 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; border-radius: 8px; border: 1px solid #3a3a3a; }
+.term[data-os='win'] .term-chrome { height: 36px; background: #202020; font: 12px/1 'Segoe UI', system-ui, sans-serif; color: #fff; align-items: flex-end; }
+.win-tabs { display: flex; align-items: flex-end; gap: 4px; padding-left: 8px; height: 100%; }
+.win-tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px 0 10px; min-width: 190px; background: #0c0c0c; border-radius: 6px 6px 0 0; color: #fff; }
+.win-ps { font: 700 9px/1 'Segoe UI', sans-serif; background: #012456; color: #fff; padding: 3px 3px; border-radius: 2px; }
+.win-tab-x { margin-left: auto; color: #aaa; font-size: 13px; }
+.win-plus { color: #ccc; height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 14px; }
+.win-ctrls { margin-left: auto; display: flex; height: 100%; align-items: flex-start; }
+.win-ctrls i { font-style: normal; width: 44px; height: 30px; display: grid; place-items: center; color: #fff; font-size: 11px; }
+.term[data-os='win'] ::selection { background: #fff; color: #0c0c0c; }
+.term[data-os='win'] .c-red { color: #e74856; } .term[data-os='win'] .c-green { color: #16c60c; }
+.term[data-os='win'] .c-yellow { color: #f9f1a5; } .term[data-os='win'] .c-blue { color: #3b78ff; }
+.term[data-os='win'] .c-magenta { color: #b4009e; } .term[data-os='win'] .c-cyan { color: #61d6d6; }
+.term[data-os='win'] .c-bold { font-weight: 400; }
+.term[data-os='win'] .term-prompt .c-bold { color: #cccccc; }
+.term[data-os='win'] .term-screen { scrollbar-color: #5a5a5a transparent; }
+
+/* ---------- Ubuntu, GNOME Terminal ---------- */
+.term[data-os='linux'] { background: #300a24; color: #ffffff; font: 13px/1.38 'Ubuntu Mono', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace; border-radius: 12px; border: 1px solid #1a1a1a; }
+.term[data-os='linux'] .term-chrome { height: 40px; background: #303030; font: 700 13px/1 Ubuntu, Cantarell, system-ui, sans-serif; color: #fff; justify-content: space-between; padding: 0 8px; }
+.gn-left, .gn-right { display: flex; gap: 6px; z-index: 1; }
+.gn-btn { font-style: normal; width: 30px; height: 26px; display: grid; place-items: center; border-radius: 6px; background: #3d3d3d; color: #eee; font-size: 14px; font-weight: 400; }
+.gn-x { font-style: normal; width: 22px; height: 22px; margin: 2px 0 0 4px; display: grid; place-items: center; border-radius: 50%; background: #464646; color: #eee; font-size: 14px; font-weight: 400; }
+.term[data-os='linux'] ::selection { background: #fff; color: #300a24; }
+.term[data-os='linux'] .c-red { color: #f66151; } .term[data-os='linux'] .c-green { color: #33da7a; }
+.term[data-os='linux'] .c-yellow { color: #e9ad0c; } .term[data-os='linux'] .c-blue { color: #2a7bde; }
+.term[data-os='linux'] .c-magenta { color: #c061cb; } .term[data-os='linux'] .c-cyan { color: #33c7de; }
+.term[data-os='linux'] .term-prompt .c-green { color: #33da7a; font-weight: 700; }
+.term[data-os='linux'] .term-prompt .c-blue { color: #2a7bde; font-weight: 700; }
+.term[data-os='linux'] .term-screen { scrollbar-color: #6b3a5f transparent; }
+
+.term .c-bold { font-weight: 700; }
+.term .c-dim, .term .dim { opacity: 0.62; }

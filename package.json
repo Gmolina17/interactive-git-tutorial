@@ -1,0 +1,8 @@
+{
+  "name": "interactive-git-tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-lessons.mjs"
+  }
+}

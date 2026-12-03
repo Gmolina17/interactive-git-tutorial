@@ -1,0 +1,17 @@
+# source material: not published
+GitHub-from-Zero.pdf
+*.pdf
+
+# local tooling
+.claude/
+node_modules/
+.DS_Store
+
+# impeccable working files (keep surfaces/ and design.json)
+.impeccable/decision/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/live/
+.impeccable/cache/
+.impeccable/hook.cache.json
